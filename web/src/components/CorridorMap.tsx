@@ -37,6 +37,10 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
             source: 'osm',
             minzoom: 0,
             maxzoom: 19,
+            paint: {
+              'raster-saturation': -0.22,
+              'raster-contrast': 0.06,
+            },
           },
         ],
       },
@@ -67,7 +71,11 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
         type: 'FeatureCollection',
         features: corridors.map((c) => ({
           type: 'Feature' as const,
-          properties: { code: c.code, name: c.name },
+          properties: {
+            code: c.code,
+            name: c.name,
+            active: selectedCorridor === c.code ? 1 : 0,
+          },
           geometry: {
             type: 'LineString' as const,
             coordinates: [
@@ -84,44 +92,75 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
       } else {
         map.addSource('corridors', { type: 'geojson', data: geojson });
         map.addLayer({
+          id: 'corridors-halo',
+          type: 'line',
+          source: 'corridors',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': [
+              'case',
+              ['==', ['get', 'active'], 1],
+              '#F37021',
+              '#0072CE',
+            ],
+            'line-width': ['case', ['==', ['get', 'active'], 1], 10, 7],
+            'line-opacity': ['case', ['==', ['get', 'active'], 1], 0.35, 0.2],
+          },
+        });
+        map.addLayer({
           id: 'corridors-line',
           type: 'line',
           source: 'corridors',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: {
-            'line-color': '#133C6B',
-            'line-width': 2.5,
-            'line-opacity': 0.85,
+            'line-color': [
+              'case',
+              ['==', ['get', 'active'], 1],
+              '#F37021',
+              '#005EB8',
+            ],
+            'line-width': ['case', ['==', ['get', 'active'], 1], 4, 2.5],
+            'line-opacity': 0.92,
           },
         });
       }
 
-      // Hub Bamako Marker
+      // Hub Bamako Marker with Pulsing Ring + Direct Label
       const hubEl = document.createElement('div');
-      hubEl.innerHTML = `<div style="width:15px;height:15px;border-radius:9999px;background:#0B2545;border:3px solid #D99B26;box-shadow:0 0 0 3px rgba(11,37,69,0.2);cursor:pointer;"></div>`;
-      const hubMarker = new maplibregl.Marker({ element: hubEl })
+      hubEl.style.cssText = 'display:flex;flex-direction:column;align-items:center;cursor:pointer;';
+      hubEl.innerHTML = `
+        <div style="background:#0A1F44;color:#FFFFFF;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:0.05em;border:1.5px solid #F37021;box-shadow:0 3px 10px rgba(10,31,68,0.35);margin-bottom:3px;white-space:nowrap;">HUB BAMAKO</div>
+        <div style="width:14px;height:14px;border-radius:9999px;background:#0A1F44;border:3px solid #F37021;box-shadow:0 0 0 4px rgba(243,112,33,0.28);"></div>
+      `;
+      const hubMarker = new maplibregl.Marker({ element: hubEl, anchor: 'bottom' })
         .setLngLat([-8.0029, 12.6392])
         .setPopup(
           new maplibregl.Popup({ offset: 14 }).setHTML(
-            `<div style="min-width:190px;">
-              <div style="background:#0B2545;color:#fff;padding:7px 10px;font-weight:700;font-size:12px;border-bottom:2px solid #D99B26;">Hub Bamako (Sotuba)</div>
-              <div style="padding:8px 10px;font-size:11px;color:#334155;">Centre de dispatching multi-vectoriel<br/><strong>5 corridors</strong> connectés</div>
+            `<div style="min-width:200px;">
+              <div style="background:#0A1F44;color:#fff;padding:8px 11px;font-weight:800;font-size:12px;border-bottom:2px solid #F37021;">Hub Bamako (Sotuba)</div>
+              <div style="padding:9px 11px;font-size:12px;color:#334155;">Centre de dispatching multi-vectoriel<br/><strong>5 corridors</strong> portuaires connectés</div>
             </div>`,
           ),
         )
         .addTo(map);
       markersRef.current.push(hubMarker);
 
-      // Origin Ports & Border Geofences
+      // Origin Ports & Border Geofences with clean port labels
       corridors.forEach((c) => {
+        const isSelected = selectedCorridor === c.code;
         const portEl = document.createElement('div');
-        portEl.innerHTML = `<div style="width:10px;height:10px;border-radius:9999px;background:#ffffff;border:2.5px solid #133C6B;cursor:pointer;"></div>`;
-        const portMarker = new maplibregl.Marker({ element: portEl })
+        portEl.style.cssText = 'display:flex;flex-direction:column;align-items:center;cursor:pointer;';
+        portEl.innerHTML = `
+          <div style="width:11px;height:11px;border-radius:9999px;background:#ffffff;border:3px solid ${isSelected ? '#F37021' : '#005EB8'};box-shadow:0 2px 6px rgba(10,31,68,0.25);"></div>
+          <span style="margin-top:2px;background:rgba(255,255,255,0.92);color:#0A1F44;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:700;border:1px solid #D4E0F0;white-space:nowrap;">${c.originCoords.label}</span>
+        `;
+        const portMarker = new maplibregl.Marker({ element: portEl, anchor: 'top' })
           .setLngLat([c.originCoords.lng, c.originCoords.lat])
           .setPopup(
             new maplibregl.Popup({ offset: 12 }).setHTML(
-              `<div style="min-width:190px;">
-                <div style="background:#133C6B;color:#fff;padding:6px 10px;font-weight:700;font-size:11px;">${c.originPort}</div>
-                <div style="padding:8px 10px;font-size:11px;color:#334155;">Distance : <strong>${c.distanceKm} km</strong> (${c.estimatedDays} jours)<br/>Frontière : ${c.borderPost}</div>
+              `<div style="min-width:200px;">
+                <div style="background:#005EB8;color:#fff;padding:7px 11px;font-weight:800;font-size:12px;">${c.originPort}</div>
+                <div style="padding:8px 11px;font-size:12px;color:#334155;">Distance : <strong>${c.distanceKm} km</strong> (~${c.estimatedDays} j)<br/>Frontière : ${c.borderPost}</div>
               </div>`,
             ),
           )
@@ -129,14 +168,14 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
         markersRef.current.push(portMarker);
 
         const borderEl = document.createElement('div');
-        borderEl.innerHTML = `<div style="width:11px;height:11px;border-radius:9999px;border:2px dashed #C88A1E;background:rgba(217,155,38,0.18);cursor:pointer;"></div>`;
+        borderEl.innerHTML = `<div title="Douane ${c.borderPost}" style="width:11px;height:11px;border-radius:9999px;border:2px dashed #D97706;background:rgba(243,112,33,0.22);cursor:pointer;"></div>`;
         const borderMarker = new maplibregl.Marker({ element: borderEl })
           .setLngLat([c.borderCoords.lng, c.borderCoords.lat])
           .setPopup(
             new maplibregl.Popup({ offset: 12 }).setHTML(
-              `<div style="min-width:185px;">
-                <div style="background:#C88A1E;color:#fff;padding:6px 10px;font-weight:700;font-size:11px;">Douane : ${c.borderPost}</div>
-                <div style="padding:8px 10px;font-size:11px;color:#334155;">Geofence PostGIS actif<br/>Contrôle scellés & TRIE CEDEAO</div>
+              `<div style="min-width:190px;">
+                <div style="background:#B54708;color:#fff;padding:7px 11px;font-weight:800;font-size:12px;">Douane : ${c.borderPost}</div>
+                <div style="padding:8px 11px;font-size:12px;color:#334155;">Geofence PostGIS actif<br/>Contrôle scellés &amp; TRIE CEDEAO</div>
               </div>`,
             ),
           )
@@ -144,29 +183,32 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
         markersRef.current.push(borderMarker);
       });
 
-      // Live Fleet GPS Markers
+      // Live Fleet GPS Markers with Plate Tags
       fleet.forEach((v) => {
         const isBlocked = !v.hseCompliance?.compliant;
         const bg = isBlocked
           ? '#DC2626'
           : v.vector === 'HYDROCARBURES'
-          ? '#C88A1E'
+          ? '#D97706'
           : v.vector === 'CONTENEURS'
-          ? '#0E7C5B'
-          : '#133C6B';
+          ? '#0D9468'
+          : '#005EB8';
 
         const el = document.createElement('div');
-        el.innerHTML = `<div style="width:12px;height:12px;border-radius:3px;background:${bg};border:2px solid #ffffff;box-shadow:0 2px 6px rgba(11,37,69,0.4);cursor:pointer;"></div>`;
+        el.style.cssText = 'display:flex;align-items:center;gap:4px;cursor:pointer;';
+        el.innerHTML = `
+          <div style="background:${bg};color:#ffffff;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;border:1.5px solid #ffffff;box-shadow:0 2px 8px rgba(10,31,68,0.35);white-space:nowrap;">${v.plateNumber}</div>
+        `;
         const marker = new maplibregl.Marker({ element: el })
           .setLngLat([v.currentCoords.lng, v.currentCoords.lat])
           .setPopup(
             new maplibregl.Popup({ offset: 12 }).setHTML(
-              `<div style="min-width:205px;">
-                <div style="background:${bg};color:#fff;padding:6px 10px;font-family:monospace;font-weight:700;font-size:12px;">${v.plateNumber} · ${v.vector}</div>
-                <div style="padding:8px 10px;font-size:11px;color:#334155;">
-                  <div style="font-weight:600;color:#0F1D2E;">${v.carrierName}</div>
+              `<div style="min-width:215px;">
+                <div style="background:${bg};color:#fff;padding:7px 11px;font-weight:800;font-size:12px;">${v.plateNumber} · ${v.vector}</div>
+                <div style="padding:9px 11px;font-size:12px;color:#334155;">
+                  <div style="font-weight:700;color:#0B192E;">${v.carrierName}</div>
                   <div>Chauffeur : ${v.driverName}</div>
-                  <div style="margin-top:4px;font-weight:700;color:${isBlocked ? '#DC2626' : '#0E7C5B'};">
+                  <div style="margin-top:4px;font-weight:700;color:${isBlocked ? '#DC2626' : '#0D9468'};">
                     ${isBlocked ? 'Bloqué HSE — Certificat expiré' : '✓ ' + (v.currentCoords.label || 'GPS Live')}
                   </div>
                 </div>
@@ -183,7 +225,7 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
     } else {
       map.once('load', renderLayers);
     }
-  }, [corridors, fleet]);
+  }, [corridors, fleet, selectedCorridor]);
 
   const handleFlyTo = (code: string) => {
     setSelectedCorridor(code);
@@ -207,41 +249,43 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
   };
 
   return (
-    <div className="horizon-card overflow-hidden flex flex-col">
-      <div className="px-5 py-3.5 border-b border-[#DDE3EC] flex flex-wrap items-center justify-between gap-2 bg-white">
+    <div className="tdm-card overflow-hidden flex flex-col">
+      <div className="px-5 py-3.5 border-b border-[var(--tdm-border)] flex flex-wrap items-center justify-between gap-2 bg-[var(--tdm-surface)]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-saphir-50 text-saphir-700 flex items-center justify-center">
-            <MapPinArea size={18} weight="duotone" />
+          <div className="w-9 h-9 rounded-xl bg-[#EEF3FB] text-[#005EB8] flex items-center justify-center">
+            <MapPinArea size={19} weight="duotone" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-slate-900">
+            <h2 className="text-sm font-extrabold text-[var(--tdm-text)]">
               Supervision Géospatiale PostGIS — Hub Bamako
             </h2>
-            <p className="text-[11px] text-slate-500">
-              Corridors Dakar, Abidjan, Conakry, Lomé, Cotonou & geofencing douanier
+            <p className="text-xs text-[var(--tdm-muted)]">
+              {corridors.length} corridors actifs · {fleet.length} véhicules tracés · Geofencing douanier
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <button
+            type="button"
             onClick={() => handleFlyTo('ALL')}
-            className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
               selectedCorridor === 'ALL'
-                ? 'bg-saphir-900 text-white'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#0A1F44] text-white'
+                : 'text-[var(--tdm-muted)] hover:bg-[var(--tdm-surface-muted)]'
             }`}
           >
             Vue globale
           </button>
           {corridors.map((c) => (
             <button
+              type="button"
               key={c.code}
               onClick={() => handleFlyTo(c.code)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                 selectedCorridor === c.code
-                  ? 'bg-saphir-900 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#F37021] text-white shadow-sm'
+                  : 'text-[var(--tdm-muted)] hover:bg-[var(--tdm-surface-muted)]'
               }`}
             >
               {c.originCoords.label}
@@ -250,24 +294,24 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
         </div>
       </div>
 
-      <div className="relative h-[360px] w-full">
+      <div className="relative h-[380px] w-full">
         <div ref={containerRef} className="w-full h-full" />
 
-        <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm border border-[#DDE3EC] rounded-lg px-3 py-1.5 flex flex-wrap gap-3 text-[11px] text-slate-700 shadow-sm pointer-events-none">
-          <span className="flex items-center gap-1.5 font-medium">
-            <span className="w-2.5 h-2.5 rounded-sm bg-or-600 inline-block" /> Citernes
+        <div className="absolute bottom-3 left-3 bg-[var(--tdm-surface)]/95 backdrop-blur-sm border border-[var(--tdm-border)] rounded-xl px-3.5 py-2 flex flex-wrap gap-3.5 text-xs text-[var(--tdm-text)] shadow-sm pointer-events-none">
+          <span className="flex items-center gap-1.5 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#D97706] inline-block" /> Citernes
           </span>
-          <span className="flex items-center gap-1.5 font-medium">
-            <span className="w-2.5 h-2.5 rounded-sm bg-emeraude-600 inline-block" /> Conteneurs
+          <span className="flex items-center gap-1.5 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#0D9468] inline-block" /> Conteneurs
           </span>
-          <span className="flex items-center gap-1.5 font-medium">
-            <span className="w-2.5 h-2.5 rounded-sm bg-saphir-700 inline-block" /> Fret Sec
+          <span className="flex items-center gap-1.5 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#005EB8] inline-block" /> Fret Sec
           </span>
-          <span className="flex items-center gap-1.5 font-medium">
-            <span className="w-2.5 h-2.5 rounded-sm bg-red-600 inline-block" /> Bloqué HSE
+          <span className="flex items-center gap-1.5 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#DC2626] inline-block" /> Bloqué HSE
           </span>
-          <span className="flex items-center gap-1.5 font-medium">
-            <span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-or-600 inline-block" /> Douane
+          <span className="flex items-center gap-1.5 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-full border-2 border-dashed border-[#D97706] inline-block" /> Douane
           </span>
         </div>
       </div>

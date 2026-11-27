@@ -274,7 +274,10 @@ html[data-theme='dark'] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--tdm-border) !important;
 }
 
-/* MapLibre Popups */
+/* MapLibre Popups & Dark Mode Raster Filter */
+html[data-theme='dark'] .maplibregl-canvas {
+  filter: invert(90%) hue-rotate(180deg) brightness(0.92) contrast(0.95);
+}
 .maplibregl-popup-content {
   border-radius: 14px !important;
   padding: 0 !important;
