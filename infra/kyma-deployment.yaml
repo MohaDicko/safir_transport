@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: safir-transport-api
+  namespace: safir-connect
+  labels:
+    app: safir-transport-api
+    sap.btp.runtime: kyma
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: safir-transport-api
+  template:
+    metadata:
+      labels:
+        app: safir-transport-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/safir-connect/safir-transport-api:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "4000"
+            - name: SAP_EVENT_MESH_QUEUE
+              value: "safir/commerce/transport-requests"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 4000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+---
+apiVersion: gateway.kyma-project.io/v1beta1
+kind: APIRule
+metadata:
+  name: safir-transport-api-rule
+  namespace: safir-connect
+spec:
+  host: transport-api.safir-connect.kyma.ondemand.com
+  service:
+    name: safir-transport-api
+    port: 4000
+  gateway: kyma-system/kyma-gateway
+  rules:
+    - path: /api/.*
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
+      accessStrategies:
+        - handler: jwt

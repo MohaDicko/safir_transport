@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Safir Transport Chauffeur",
+    "slug": "safir-transport-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "com.safirconnect.transport.driver",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "Safir Chauffeur PWA"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  postgres-postgis:
+    image: postgis/postgis:16-3.4
+    container_name: safir-postgis
+    environment:
+      POSTGRES_DB: safir_transport
+      POSTGRES_USER: safir_admin
+      POSTGRES_PASSWORD: safir_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init_postgis.sql:/docker-entrypoint-initdb.d/init_postgis.sql:ro
+
+  backend:
+    build:
+      context: ../backend
+    container_name: safir-backend
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgresql://safir_admin:safir_secure_password@postgres-postgis:5432/safir_transport
+      SAP_BTP_EVENT_MESH_ENABLED: "true"
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres-postgis
+
+  web:
+    build:
+      context: ../web
+    container_name: safir-web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend

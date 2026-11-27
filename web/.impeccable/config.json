@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-27T14:50:59.357Z",
+        "reason": "user confirmed: exact corporate font family of tandem.safirconsulting.net"
+      }
+    ]
+  }
+}

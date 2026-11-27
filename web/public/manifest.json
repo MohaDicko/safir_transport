@@ -1,0 +1,18 @@
+{
+  "name": "Safir Transport — Place de Marché Logistique B2B & SAP",
+  "short_name": "Safir Transport",
+  "description": "Tour de contrôle logistique multi-vectorielle (Fret Sec, Citernes 15 °C, Conteneurs ISO 6346 / EIR) connectée à SAP S/4HANA & SAP B1.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06152E",
+  "theme_color": "#0A1F44",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
