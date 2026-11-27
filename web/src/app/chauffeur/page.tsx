@@ -129,7 +129,7 @@ export default function DriverMobilePwaPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#06152E] industrial-grid-bg flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4">
+    <div className="min-h-screen bg-[#06152E] flex flex-col items-center py-0 sm:py-6 px-0 sm:px-4">
       {/* Mobile Android PWA Shell */}
       <div className="w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-[#F5F8FC] sm:rounded-[28px] sm:border-[6px] sm:border-[#0A1F44] shadow-2xl overflow-hidden flex flex-col">
         {/* Top App Bar */}

@@ -4,49 +4,52 @@
 
 @import 'maplibre-gl/dist/maplibre-gl.css';
 
-/* ===== Charte Tandem × Safir B2B Suite — Contrastes WCAG AA ===== */
+/* ===== Charte Tandem × Safir B2B Suite — Contrastes WCAG AA (≥ 4.5:1) ===== */
 :root,
 html[data-theme='light'] {
   --tdm-navy: #0a1f44;
   --tdm-navy-deep: #06152e;
-  --tdm-blue: #0072ce;
-  --tdm-blue-glow: rgba(0, 114, 206, 0.22);
-  --tdm-blue-dark: #00569e;
+  --tdm-blue: #005eb8;
+  --tdm-blue-bright: #0072ce;
+  --tdm-blue-glow: rgba(0, 94, 184, 0.22);
+  --tdm-blue-dark: #00468c;
   --tdm-orange: #f37021;
+  --tdm-orange-text: #b54708;
   --tdm-orange-glow: rgba(243, 112, 33, 0.25);
-  --tdm-bg: #f5f8fc;
+  --tdm-bg: #f4f7fb;
   --tdm-surface: #ffffff;
-  --tdm-surface-muted: #edf2f9;
+  --tdm-surface-muted: #eef3f9;
   --tdm-surface-elevated: #ffffff;
   --tdm-border: #d4e0f0;
   --tdm-border-subtle: #e3ebf6;
   --tdm-text: #0b192e;
-  --tdm-muted: #485c7b;
-  --tdm-text-muted: #485c7b;
+  --tdm-muted: #475569;
+  --tdm-text-muted: #475569;
   --tdm-shadow: 0 4px 20px -2px rgba(10, 31, 68, 0.06), 0 2px 6px -1px rgba(10, 31, 68, 0.04);
-  --tdm-shadow-lg: 0 12px 32px -4px rgba(10, 31, 68, 0.10), 0 4px 12px -2px rgba(10, 31, 68, 0.05);
-  --bs-body-font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --tdm-shadow-lg: 0 12px 32px -4px rgba(10, 31, 68, 0.1), 0 4px 12px -2px rgba(10, 31, 68, 0.05);
 }
 
 html[data-theme='dark'] {
   --tdm-navy: #0a1f44;
   --tdm-navy-deep: #040d1c;
   --tdm-blue: #3898ff;
+  --tdm-blue-bright: #3898ff;
   --tdm-blue-glow: rgba(56, 152, 255, 0.28);
   --tdm-blue-dark: #1272dc;
   --tdm-orange: #f37021;
+  --tdm-orange-text: #fb923c;
   --tdm-orange-glow: rgba(243, 112, 33, 0.35);
   --tdm-bg: #061124;
   --tdm-surface: #0b1a36;
   --tdm-surface-muted: #0f2347;
   --tdm-surface-elevated: #112852;
-  --tdm-border: #183362;
+  --tdm-border: #1d396a;
   --tdm-border-subtle: #142a50;
   --tdm-text: #f1f5fa;
-  --tdm-muted: #9bb0cf;
-  --tdm-text-muted: #9bb0cf;
+  --tdm-muted: #a8bbd6;
+  --tdm-text-muted: #a8bbd6;
   --tdm-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.45);
-  --tdm-shadow-lg: 0 16px 40px -4px rgba(0, 0, 0, 0.60);
+  --tdm-shadow-lg: 0 16px 40px -4px rgba(0, 0, 0, 0.6);
 }
 
 html,
@@ -56,15 +59,16 @@ input,
 select,
 textarea,
 kbd {
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif !important;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
 
 body {
   background-color: var(--tdm-bg);
   color: var(--tdm-text);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   caret-color: var(--tdm-blue);
   transition: background-color 200ms ease, color 200ms ease;
 }
@@ -82,33 +86,25 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(79, 96, 122, 0.28);
+  background: rgba(71, 85, 105, 0.28);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 114, 206, 0.45);
+  background: rgba(0, 94, 184, 0.45);
 }
 
 .tabular-nums,
 .font-mono {
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif !important;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-}
-
-/* Industrial High-Tech Grid Pattern */
-.industrial-grid-bg {
-  background-size: 32px 32px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 /* Electronic LCD / Metrology Readout */
 .lcd-terminal-display {
-  background: #050c18;
-  border: 1.5px solid #142a50;
-  border-radius: 12px;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+  background: #061329;
+  border: 1.5px solid #183668;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
   font-variant-numeric: tabular-nums;
 }
 
@@ -137,8 +133,8 @@ body {
 
 /* Exact Tandem Sidebar Gradient & Active Link Bar */
 .tdm-sidebar-gradient {
-  background: linear-gradient(180deg, #0c2350 0%, #0a1f44 55%, #081833 100%);
-  box-shadow: 2px 0 16px rgba(6, 20, 47, 0.18);
+  background: linear-gradient(180deg, #0c2350 0%, #0a1f44 55%, #071630 100%);
+  box-shadow: 2px 0 18px rgba(6, 20, 47, 0.2);
 }
 
 .tdm-nav-link {
@@ -146,11 +142,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.58rem 0.75rem;
+  padding: 0.62rem 0.8rem;
   border-radius: 10px;
-  color: #d4e0f2;
+  color: #dbe6f7;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   transition: background 150ms ease, color 150ms ease;
   cursor: pointer;
 }
@@ -160,7 +156,7 @@ body {
 }
 .tdm-nav-link-active {
   color: #ffffff !important;
-  background: rgba(0, 114, 206, 0.36) !important;
+  background: rgba(0, 114, 206, 0.38) !important;
   font-weight: 600 !important;
 }
 .tdm-nav-link-active::before {
@@ -176,12 +172,12 @@ body {
 
 /* Exact Tandem Frosted Topbar */
 .tdm-topbar-glass {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(1.4) blur(8px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--tdm-border);
 }
 html[data-theme='dark'] .tdm-topbar-glass {
-  background: rgba(11, 26, 54, 0.92);
+  background: rgba(11, 26, 54, 0.94);
 }
 
 /* Tandem Cards */
@@ -206,8 +202,8 @@ html[data-theme='dark'] .tdm-topbar-glass {
   position: absolute;
   top: 0;
   right: 0;
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   background: linear-gradient(135deg, #ffa43a 0%, #f37021 100%);
   clip-path: polygon(18% 0, 100% 0, 100% 82%);
   pointer-events: none;
@@ -219,24 +215,24 @@ html[data-theme='dark'] .tdm-topbar-glass {
   color: var(--tdm-text);
   border: 1px solid var(--tdm-border);
   border-radius: 9999px;
-  box-shadow: 0 4px 14px rgba(10, 31, 68, 0.07);
+  box-shadow: 0 4px 14px rgba(10, 31, 68, 0.08);
   transition: all 150ms ease;
   cursor: pointer;
 }
 .tdm-pill-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(10, 31, 68, 0.11);
+  box-shadow: 0 6px 18px rgba(10, 31, 68, 0.12);
 }
 
 /* Tandem Inputs */
 .horizon-input {
   width: 100%;
-  min-height: 40px;
+  min-height: 42px;
   background: var(--tdm-surface);
   border: 1px solid var(--tdm-border);
   border-radius: 10px;
   padding: 0.5rem 0.85rem;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--tdm-text);
   transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -268,7 +264,7 @@ html[data-theme='dark'] .text-slate-700,
 html[data-theme='dark'] .text-slate-600,
 html[data-theme='dark'] .text-slate-500,
 html[data-theme='dark'] .text-\[\#6B7A93\] {
-  color: #9bb0cf !important;
+  color: #a8bbd6 !important;
 }
 html[data-theme='dark'] .border-\[\#DDE3EC\],
 html[data-theme='dark'] .border-\[\#E2E8F1\],
@@ -285,7 +281,6 @@ html[data-theme='dark'] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
   overflow: hidden !important;
   box-shadow: 0 12px 30px -6px rgba(10, 31, 68, 0.22) !important;
   border: 1px solid #d4e0f0 !important;
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif !important;
 }
 .maplibregl-popup-close-button {
   color: #ffffff !important;

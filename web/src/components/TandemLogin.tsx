@@ -85,8 +85,7 @@ const COPY = {
     chip: 'Architecture DSI · SAP S/4HANA & SAP Business One',
     headlineStart: 'Du port d’origine',
     headlineAccent: 'au Hub Bamako.',
-    leadBefore: 'Interfaces et droits d’accès (RBAC/ABAC) strictement cloisonnés entre',
-    leadRoles: ['Tour de Contrôle DSI', 'Armateurs de Flottes', 'Donneurs d’Ordre', 'Postes Corridor PWA'],
+    lead: 'Tour de contrôle logistique multi-vectorielle : Fret Sec, Citernes 15 °C & Conteneurs ISO 6346 / EIR.',
     telemetryTitle: 'CORRIDOR DAKAR–BAMAKO · POSTGIS LIVE',
     telemetryBadge: 'HMAC-SHA256 ACTIF',
     kpi1Title: '5 Corridors',
@@ -95,8 +94,8 @@ const COPY = {
     kpi2Desc: 'S/4HANA OData v4 & SAP B1',
     kpi3Title: 'Terrain PWA',
     kpi3Desc: 'QR Signé, 15 °C, EIR & Offline',
-    subCard: 'Choisissez un espace métier pour accéder à votre portail sécurisé.',
-    selectedPill: 'SÉLECTIONNÉ',
+    subCard: 'Sélectionnez votre espace métier pour accéder au portail sécurisé.',
+    selectedPill: 'Actif',
     accountLabel: 'Profil rattaché',
     emailLabel: 'Email professionnel',
     passLabel: 'Mot de passe',
@@ -107,27 +106,23 @@ const COPY = {
     toggleLang: 'Changer de langue (FR/EN)',
     roles: {
       DSI_ADMIN: {
-        title: 'Direction DSI & Tour de Contrôle SAP',
-        grants: 'Cockpit PostGIS, audit HSE, rejeu SAP BTP et clôture nettingée',
-        shortTag: 'DSI · S/4HANA',
+        title: 'Tour de Contrôle',
+        grants: 'PostGIS, Audit HSE & Clôture SAP',
         btn: 'Tour de Contrôle DSI',
       },
       ARMATEUR_FLOTTE: {
-        title: 'Armateur / Chef de Parc Flotte',
-        grants: 'Bourse de fret, affectation camions, conformité HSE, EIR & PV 15 °C',
-        shortTag: 'Flotte B2B',
+        title: 'Armateur / Flotte',
+        grants: 'Bourse, Camions, EIR & PV 15 °C',
         btn: 'Armateur Flotte',
       },
       DONNEUR_ORDRE: {
-        title: 'Donneur d’Ordre (Pétrolier / Mine / Industrie)',
-        grants: 'Publication d’ordres, avance 40 % SAP F-47, Free Time & notation ★',
-        shortTag: 'Client Chargeur',
+        title: 'Donneur d’Ordre B2B',
+        grants: 'Ordres, Avance F-47 & Notation',
         btn: 'Donneur d’Ordre',
       },
       AGENT_TERRAIN: {
-        title: 'Poste Contrôle Corridor / Chauffeur PWA',
-        grants: 'Scan QR anti-fraude, file hors-ligne zone blanche & jalons GPS',
-        shortTag: 'Terrain PWA',
+        title: 'Poste Corridor PWA',
+        grants: 'QR Anti-fraude & Zone Blanche',
         btn: 'Poste Corridor PWA',
       },
     },
@@ -136,8 +131,7 @@ const COPY = {
     chip: 'CIO Architecture · SAP S/4HANA & SAP Business One',
     headlineStart: 'From origin sea port',
     headlineAccent: 'to Hub Bamako.',
-    leadBefore: 'Strict role-isolated workspaces (RBAC/ABAC) across',
-    leadRoles: ['CIO Control Tower', 'Fleet Carriers', 'B2B Shippers', 'Corridor PWA Checkpoints'],
+    lead: 'Multi-vector logistics control tower: Dry Freight, 15 °C Tankers & ISO 6346 / EIR Containers.',
     telemetryTitle: 'DAKAR–BAMAKO CORRIDOR · POSTGIS LIVE',
     telemetryBadge: 'HMAC-SHA256 ACTIVE',
     kpi1Title: '5 Corridors',
@@ -147,7 +141,7 @@ const COPY = {
     kpi3Title: 'Field PWA',
     kpi3Desc: 'Signed QR, 15 °C, EIR & Offline',
     subCard: 'Select an operational workspace to access your secured portal.',
-    selectedPill: 'SELECTED',
+    selectedPill: 'Active',
     accountLabel: 'Assigned profile',
     emailLabel: 'Work email',
     passLabel: 'Password',
@@ -158,27 +152,23 @@ const COPY = {
     toggleLang: 'Switch language (FR/EN)',
     roles: {
       DSI_ADMIN: {
-        title: 'CIO Control Tower & SAP Governance',
-        grants: 'PostGIS cockpit, HSE audit, SAP BTP replay & netted invoicing',
-        shortTag: 'CIO · S/4HANA',
+        title: 'CIO Control Tower',
+        grants: 'PostGIS, HSE Audit & SAP Close',
         btn: 'CIO Control Tower',
       },
       ARMATEUR_FLOTTE: {
-        title: 'Fleet Carrier / Dispatch Manager',
-        grants: 'Freight marketplace, truck dispatch, HSE compliance, EIR & 15 °C PV',
-        shortTag: 'Carrier B2B',
+        title: 'Fleet Carrier',
+        grants: 'Marketplace, Trucks, EIR & 15 °C',
         btn: 'Carrier Portal',
       },
       DONNEUR_ORDRE: {
-        title: 'B2B Shipper (Oil & Gas / Mining / Plant)',
-        grants: 'Publish freight orders, 40% SAP F-47 advance, Free Time & ★ rating',
-        shortTag: 'Shipper B2B',
+        title: 'B2B Shipper',
+        grants: 'Orders, F-47 Advance & Rating',
         btn: 'Shipper Portal',
       },
       AGENT_TERRAIN: {
-        title: 'Corridor Checkpoint / Driver PWA',
-        grants: 'Anti-fraud QR verification, offline queue sync & GPS milestones',
-        shortTag: 'Field PWA',
+        title: 'Corridor PWA',
+        grants: 'Anti-fraud QR & Offline Sync',
         btn: 'Corridor PWA',
       },
     },
@@ -216,9 +206,7 @@ export default function TandemLogin({
     safirApi
       .getDemoAccounts()
       .then((list) => {
-        if (Array.isArray(list) && list.length > 0) {
-          setDemoAccounts(list);
-        }
+        if (Array.isArray(list) && list.length > 0) setDemoAccounts(list);
       })
       .catch(() => {});
   }, []);
@@ -227,7 +215,6 @@ export default function TandemLogin({
     role: WebUserRole;
     title: string;
     grants: string;
-    shortTag: string;
     defaultEmail: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
@@ -235,7 +222,6 @@ export default function TandemLogin({
       role: 'DSI_ADMIN',
       title: t.roles.DSI_ADMIN.title,
       grants: t.roles.DSI_ADMIN.grants,
-      shortTag: t.roles.DSI_ADMIN.shortTag,
       defaultEmail: DEMO_SESSIONS.DSI_ADMIN.email,
       icon: UserCog,
     },
@@ -243,7 +229,6 @@ export default function TandemLogin({
       role: 'ARMATEUR_FLOTTE',
       title: t.roles.ARMATEUR_FLOTTE.title,
       grants: t.roles.ARMATEUR_FLOTTE.grants,
-      shortTag: t.roles.ARMATEUR_FLOTTE.shortTag,
       defaultEmail: DEMO_SESSIONS.ARMATEUR_FLOTTE.email,
       icon: Truck,
     },
@@ -251,7 +236,6 @@ export default function TandemLogin({
       role: 'DONNEUR_ORDRE',
       title: t.roles.DONNEUR_ORDRE.title,
       grants: t.roles.DONNEUR_ORDRE.grants,
-      shortTag: t.roles.DONNEUR_ORDRE.shortTag,
       defaultEmail: DEMO_SESSIONS.DONNEUR_ORDRE.email,
       icon: Building2,
     },
@@ -259,7 +243,6 @@ export default function TandemLogin({
       role: 'AGENT_TERRAIN',
       title: t.roles.AGENT_TERRAIN.title,
       grants: t.roles.AGENT_TERRAIN.grants,
-      shortTag: t.roles.AGENT_TERRAIN.shortTag,
       defaultEmail: DEMO_SESSIONS.AGENT_TERRAIN.email,
       icon: QrCode,
     },
@@ -291,14 +274,15 @@ export default function TandemLogin({
 
   return (
     <div className="min-h-screen w-full relative overflow-hidden flex flex-col lg:flex-row bg-[#06152E]">
-      {/* Background Industrial Grid & Radial Ambient Glow */}
-      <div className="absolute inset-0 industrial-grid-bg opacity-70 pointer-events-none" />
+      {/* Subtle Ambient Radial Glows (Clean Tandem Executive Depth) */}
       <div
-        className="absolute -top-32 -left-32 w-96 h-96 rounded-full pointer-events-none opacity-20 blur-3xl"
+        aria-hidden="true"
+        className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full pointer-events-none opacity-25 blur-3xl"
         style={{ background: 'radial-gradient(circle, #0072CE 0%, transparent 70%)' }}
       />
       <div
-        className="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full pointer-events-none opacity-15 blur-3xl"
+        aria-hidden="true"
+        className="absolute -bottom-32 left-1/4 w-[420px] h-[420px] rounded-full pointer-events-none opacity-15 blur-3xl"
         style={{ background: 'radial-gradient(circle, #F37021 0%, transparent 70%)' }}
       />
 
@@ -310,7 +294,7 @@ export default function TandemLogin({
           background: darkMode
             ? 'linear-gradient(135deg, #091A36 0%, #050E1E 100%)'
             : 'linear-gradient(135deg, #EDF3FB 0%, #F7FAFF 100%)',
-          clipPath: 'polygon(54% 0, 100% 0, 100% 100%, 40% 100%)',
+          clipPath: 'polygon(53% 0, 100% 0, 100% 100%, 41% 100%)',
         }}
       />
 
@@ -322,11 +306,8 @@ export default function TandemLogin({
           aria-label={t.toggleLang}
           className="tdm-pill-btn px-4 py-2 text-xs font-bold flex items-center gap-2 min-h-[40px]"
         >
-          <Globe className="w-4 h-4 text-[#0072CE]" aria-hidden="true" />
+          <Globe className="w-4 h-4 text-[#005EB8]" aria-hidden="true" />
           <span>{lang}</span>
-          <span className="text-[10px] opacity-60" aria-hidden="true">
-            ▾
-          </span>
         </button>
 
         <button
@@ -345,9 +326,9 @@ export default function TandemLogin({
       </div>
 
       {/* LEFT BRANDING */}
-      <div className="relative z-10 lg:w-[48%] px-6 sm:px-14 py-8 lg:py-14 flex flex-col justify-between text-white">
+      <div className="relative z-10 lg:w-[48%] px-6 sm:px-14 py-10 lg:py-16 flex flex-col justify-between text-white">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 text-[11px] font-semibold text-sky-200 mb-5 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs font-semibold text-sky-200 mb-6">
             <span className="w-2 h-2 rounded-full bg-[#38BDF8] pulse-dot" />
             <span>{t.chip}</span>
           </div>
@@ -356,53 +337,43 @@ export default function TandemLogin({
             <SafirLogo variant="dark-bg" size="lg" showTagline subTitle="TRANSPORT" />
           </div>
 
-          <div className="w-16 h-1.5 rounded-full bg-gradient-to-r from-[#F37021] to-[#FFA43A] mt-6 mb-5 shadow-sm" />
+          <div className="w-16 h-1 rounded-full bg-[#F37021] mt-7 mb-6" />
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.10] max-w-lg">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] max-w-lg">
             {t.headlineStart}{' '}
             <span className="text-[#38BDF8]">{t.headlineAccent}</span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 mt-4 max-w-md leading-relaxed font-normal">
-            {t.leadBefore}{' '}
-            <strong className="text-white font-bold">{t.leadRoles[0]}</strong>,{' '}
-            <strong className="text-white font-bold">{t.leadRoles[1]}</strong>,{' '}
-            <strong className="text-white font-bold">{t.leadRoles[2]}</strong> &amp;{' '}
-            <strong className="text-white font-bold">{t.leadRoles[3]}</strong>.
+          <p className="text-sm sm:text-base text-slate-300 mt-4 max-w-md leading-relaxed">
+            {t.lead}
           </p>
 
           {/* Live Corridor Telemetry Preview Box */}
-          <div className="mt-7 p-4 rounded-2xl bg-white/[0.06] backdrop-blur-lg border border-white/10 max-w-md shadow-lg">
-            <div className="flex items-center justify-between text-[11px] text-slate-300 pb-2 border-b border-white/10">
+          <div className="mt-8 p-4 rounded-2xl bg-white/[0.06] border border-white/15 max-w-md shadow-lg">
+            <div className="flex items-center justify-between text-xs text-slate-200 pb-2.5 border-b border-white/10">
               <span className="flex items-center gap-1.5 font-bold text-sky-300">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 {t.telemetryTitle}
               </span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
                 {t.telemetryBadge}
               </span>
             </div>
-            <div className="mt-2.5 grid grid-cols-3 gap-2 text-center text-xs">
-              <div className="p-2 rounded-xl bg-black/25 border border-white/5">
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
-                  Jaugeage 15 °C
-                </div>
-                <div className="tabular-nums font-bold text-sky-200 mt-0.5 text-sm">
+            <div className="mt-3 grid grid-cols-3 gap-2.5 text-center text-xs">
+              <div className="p-2.5 rounded-xl bg-black/25 border border-white/10">
+                <div className="text-[11px] text-slate-300 font-semibold">Jaugeage 15 °C</div>
+                <div className="tabular-nums font-extrabold text-sky-200 mt-0.5 text-sm">
                   47 330 L
                 </div>
               </div>
-              <div className="p-2 rounded-xl bg-black/25 border border-white/5">
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
-                  Règl. 14 UEMOA
-                </div>
-                <div className="tabular-nums font-bold text-amber-200 mt-0.5 text-sm">
+              <div className="p-2.5 rounded-xl bg-black/25 border border-white/10">
+                <div className="text-[11px] text-slate-300 font-semibold">Règl. 14 UEMOA</div>
+                <div className="tabular-nums font-extrabold text-amber-300 mt-0.5 text-sm">
                   43,9 / 51 T
                 </div>
               </div>
-              <div className="p-2 rounded-xl bg-black/25 border border-white/5">
-                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
-                  ISO 6346 / EIR
-                </div>
-                <div className="tabular-nums font-bold text-emerald-400 mt-0.5 text-sm">
+              <div className="p-2.5 rounded-xl bg-black/25 border border-white/10">
+                <div className="text-[11px] text-slate-300 font-semibold">ISO 6346 / EIR</div>
+                <div className="tabular-nums font-extrabold text-emerald-400 mt-0.5 text-sm">
                   VÉRIFIÉ (OK)
                 </div>
               </div>
@@ -411,21 +382,21 @@ export default function TandemLogin({
         </div>
 
         {/* 3 Industrial KPIs */}
-        <div className="hidden sm:grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg text-xs">
-          <div className="p-2 rounded-xl hover:bg-white/[0.04] transition">
-            <div className="text-[#F37021] font-black text-xl tabular-nums tracking-tight">
+        <div className="hidden sm:grid grid-cols-3 gap-4 pt-7 border-t border-white/15 max-w-lg text-xs">
+          <div>
+            <div className="text-[#FB923C] font-extrabold text-xl tabular-nums">
               {t.kpi1Title}
             </div>
             <div className="text-slate-300 mt-0.5 font-medium">{t.kpi1Desc}</div>
           </div>
-          <div className="p-2 rounded-xl hover:bg-white/[0.04] transition">
-            <div className="text-[#38BDF8] font-black text-xl tabular-nums tracking-tight">
+          <div>
+            <div className="text-[#38BDF8] font-extrabold text-xl tabular-nums">
               {t.kpi2Title}
             </div>
             <div className="text-slate-300 mt-0.5 font-medium">{t.kpi2Desc}</div>
           </div>
-          <div className="p-2 rounded-xl hover:bg-white/[0.04] transition">
-            <div className="text-emerald-400 font-black text-xl tabular-nums tracking-tight">
+          <div>
+            <div className="text-emerald-400 font-extrabold text-xl tabular-nums">
               {t.kpi3Title}
             </div>
             <div className="text-slate-300 mt-0.5 font-medium">{t.kpi3Desc}</div>
@@ -433,12 +404,12 @@ export default function TandemLogin({
         </div>
       </div>
 
-      {/* RIGHT LOGIN CARD */}
-      <div className="relative z-10 lg:w-[52%] px-5 sm:px-10 pb-10 lg:py-8 flex items-center justify-center">
+      {/* RIGHT LOGIN CARD (Airy 2x2 Role Grid + Clean Credentials) */}
+      <div className="relative z-10 lg:w-[52%] px-5 sm:px-10 pb-10 lg:py-10 flex items-center justify-center">
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="tdm-card tdm-orange-corner w-full max-w-[520px] p-6 sm:p-8 space-y-4 shadow-2xl"
+          className="tdm-card tdm-orange-corner w-full max-w-[540px] p-6 sm:p-8 space-y-5 shadow-2xl"
         >
           <div className="text-center">
             <div className="inline-flex justify-center">
@@ -449,7 +420,7 @@ export default function TandemLogin({
                 subTitle="TRANSPORT"
               />
             </div>
-            <p className="text-xs mt-2 text-[var(--tdm-muted)] font-medium">{t.subCard}</p>
+            <p className="text-xs mt-2.5 text-[var(--tdm-muted)] font-medium">{t.subCard}</p>
           </div>
 
           {sessionNotice && (
@@ -462,8 +433,8 @@ export default function TandemLogin({
             </div>
           )}
 
-          {/* 4 Tactile Role Cards */}
-          <div className="space-y-2" role="radiogroup" aria-label={t.accountLabel}>
+          {/* 2x2 Tactile Role Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label={t.accountLabel}>
             {roleCards.map((rc) => {
               const Icon = rc.icon;
               const active = selectedRole === rc.role;
@@ -474,45 +445,37 @@ export default function TandemLogin({
                   role="radio"
                   aria-checked={active}
                   onClick={() => handleSelectRole(rc.role, rc.defaultEmail)}
-                  className={`w-full text-left p-3 rounded-2xl border transition-all duration-150 flex items-start gap-3 cursor-pointer relative ${
+                  className={`text-left p-3.5 rounded-2xl border transition-all duration-150 flex items-start gap-3 cursor-pointer ${
                     active
-                      ? 'border-[#0072CE] bg-[#0072CE]/[0.08] shadow-sm ring-1 ring-[#0072CE]/40'
+                      ? 'border-[#005EB8] bg-[#005EB8]/[0.07] ring-1 ring-[#005EB8]/30 shadow-sm'
                       : 'border-[var(--tdm-border)] bg-[var(--tdm-surface)] hover:border-slate-400 hover:bg-[var(--tdm-surface-muted)]'
                   }`}
                 >
                   <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       active
-                        ? 'bg-[#0072CE] text-white shadow-md'
+                        ? 'bg-[#005EB8] text-white'
                         : 'bg-[var(--tdm-surface-muted)] text-[var(--tdm-muted)] border border-[var(--tdm-border)]'
                     }`}
                   >
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-1.5">
                       <span
-                        className={`text-xs font-black tracking-tight ${
-                          active ? 'text-[#0072CE]' : 'text-[var(--tdm-text)]'
+                        className={`text-xs font-extrabold truncate ${
+                          active ? 'text-[var(--tdm-blue)]' : 'text-[var(--tdm-text)]'
                         }`}
                       >
                         {rc.title}
                       </span>
-                      {active ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#F37021] bg-[#F37021]/10 px-2 py-0.5 rounded-full border border-[#F37021]/30 shrink-0">
-                          {t.selectedPill}
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-semibold text-[var(--tdm-muted)] opacity-70 shrink-0">
-                          {rc.shortTag}
+                      {active && (
+                        <span className="text-[11px] font-bold text-[var(--tdm-orange-text)] shrink-0">
+                          ● {t.selectedPill}
                         </span>
                       )}
                     </div>
-                    <p
-                      className={`text-[11px] mt-0.5 leading-snug ${
-                        active ? 'text-[var(--tdm-text)] font-medium' : 'text-[var(--tdm-muted)]'
-                      }`}
-                    >
+                    <p className="text-xs mt-0.5 text-[var(--tdm-muted)] leading-snug">
                       {rc.grants}
                     </p>
                   </div>
@@ -525,7 +488,7 @@ export default function TandemLogin({
             <div>
               <label
                 htmlFor="demo-profile-select"
-                className="block text-[11px] font-bold text-[var(--tdm-muted)] mb-1"
+                className="block text-xs font-bold text-[var(--tdm-muted)] mb-1.5"
               >
                 {t.accountLabel} ({matchingAccounts.length})
               </label>
@@ -548,7 +511,7 @@ export default function TandemLogin({
             <div className="sm:col-span-7">
               <label
                 htmlFor="login-email"
-                className="block text-[11px] font-bold text-[var(--tdm-muted)] mb-1"
+                className="block text-xs font-bold text-[var(--tdm-muted)] mb-1.5"
               >
                 {t.emailLabel}
               </label>
@@ -565,7 +528,7 @@ export default function TandemLogin({
             <div className="sm:col-span-5">
               <label
                 htmlFor="login-password"
-                className="block text-[11px] font-bold text-[var(--tdm-muted)] mb-1"
+                className="block text-xs font-bold text-[var(--tdm-muted)] mb-1.5"
               >
                 {t.passLabel}
               </label>
@@ -609,7 +572,7 @@ export default function TandemLogin({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#0072CE] hover:bg-[#00569E] flex items-center justify-center gap-2 shadow-md shadow-[#0072CE]/20 transition cursor-pointer disabled:opacity-60 min-h-[44px]"
+            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-[#005EB8] hover:bg-[#00468C] flex items-center justify-center gap-2 shadow-md shadow-[#005EB8]/20 transition cursor-pointer disabled:opacity-60 min-h-[46px]"
           >
             {submitting ? (
               <>

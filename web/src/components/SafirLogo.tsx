@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useId } from 'react';
 
 interface SafirLogoProps {
   variant?: 'dark-bg' | 'light-bg';
@@ -13,13 +13,14 @@ interface SafirLogoProps {
 }
 
 /**
- * Authentic 3D Faceted Pyramid 'A' from the official SAFIR CONSULTING logo:
- * - Left facet: Crisp White (#FFFFFF) with thin steel-blue outer stroke (#2A5C9A)
- * - Right facet: Vivid Safir Blue (#0072CE)
- * - Bottom base facet: Deep Royal Cobalt Blue (#0046A6)
- * - Internal 3D vertex: (52, 56)
+ * Authentic 3D Faceted Pyramid 'A' from the official SAFIR CONSULTING identity
  */
 export function SafirPrismA({ size = 32, className = '' }: { size?: number; className?: string }) {
+  const uid = useId().replace(/:/g, '');
+  const leftId = `prismLeft_${uid}`;
+  const rightId = `prismRight_${uid}`;
+  const bottomId = `prismBottom_${uid}`;
+
   return (
     <svg
       width={size}
@@ -30,115 +31,43 @@ export function SafirPrismA({ size = 32, className = '' }: { size?: number; clas
       className={className}
       aria-hidden="true"
     >
-      {/* Left Crisp White Facet */}
+      <defs>
+        <linearGradient id={leftId} x1="50" y1="6" x2="22" y2="85" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="65%" stopColor="#E6F1FD" />
+          <stop offset="100%" stopColor="#B8D8FA" />
+        </linearGradient>
+        <linearGradient id={rightId} x1="50" y1="6" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0084EA" />
+          <stop offset="100%" stopColor="#0066BE" />
+        </linearGradient>
+        <linearGradient id={bottomId} x1="50" y1="56" x2="50" y2="94" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0052B4" />
+          <stop offset="100%" stopColor="#00398A" />
+        </linearGradient>
+      </defs>
+
       <polygon
-        points="51,5 6,93 52,56"
-        fill="#FFFFFF"
-        stroke="#2A5C9A"
-        strokeWidth="2"
+        points="51,6 6,93 52,56"
+        fill={`url(#${leftId})`}
+        stroke="#4B84C4"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      {/* Right Vivid Safir Blue Facet */}
       <polygon
-        points="51,5 95,93 52,56"
-        fill="#0072CE"
-        stroke="#0072CE"
+        points="51,6 95,93 52,56"
+        fill={`url(#${rightId})`}
+        stroke="#0066BE"
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
-      {/* Bottom Deep Royal Cobalt Base Facet */}
       <polygon
         points="6,93 95,93 52,56"
-        fill="#0046A6"
-        stroke="#0046A6"
+        fill={`url(#${bottomId})`}
+        stroke="#00398A"
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-/**
- * Full geometric vector wordmark faithful to the official SAFIR CONSULTING logo
- */
-export function SafirWordmarkSvg({
-  height = 38,
-  className = '',
-}: {
-  height?: number;
-  className?: string;
-}) {
-  const width = Math.round(height * (322 / 112));
-  return (
-    <svg
-      width={width}
-      height={height}
-      viewBox="0 0 322 112"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      role="img"
-      aria-label="SAFIR Consulting"
-    >
-      {/* S — Bold geometric Safir block S */}
-      <path
-        d="M52 8H19C9.6 8 3 14.4 3 23.2C3 31.5 8.8 36.8 19.5 40.4L34.2 45.3C39.2 47 41.5 49.5 41.5 53.5C41.5 58.2 37.6 61 30.2 61H4V77H31.5C46.8 77 58 68.5 58 53.6C58 42.6 51.8 36.4 38.8 32L24.5 27.2C20.2 25.7 18.5 24.1 18.5 21.5C18.5 18.8 20.9 17.2 25.8 17.2H52V8Z"
-        fill="#0072CE"
-        transform="translate(0, 2)"
-      />
-
-      {/* A — Official 3D Faceted Pyramid */}
-      <polygon
-        points="103,4 63,79 104,48"
-        fill="#FFFFFF"
-        stroke="#2A5C9A"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <polygon
-        points="103,4 143,79 104,48"
-        fill="#0072CE"
-        stroke="#0072CE"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-      <polygon
-        points="63,79 143,79 104,48"
-        fill="#0046A6"
-        stroke="#0046A6"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-
-      {/* F — Crisp Geometric Block F */}
-      <path
-        d="M153 8H211V24H171V37H205V53H171V79H153V8Z"
-        fill="#0072CE"
-      />
-
-      {/* I — Crisp Geometric Block Pillar */}
-      <rect x="221" y="8" width="19" height="71" fill="#0072CE" />
-
-      {/* R — Crisp Geometric Block R */}
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M253 8H291C305.5 8 315 16.5 315 29.8C315 39.8 309.2 47.1 299.4 50.1L317 79H296.5L281.2 52H271V79H253V8ZM271 23V37.5H288.5C294.2 37.5 297.5 34.6 297.5 30.2C297.5 25.8 294.2 23 288.5 23H271Z"
-        fill="#0072CE"
-      />
-
-      {/* CONSULTING — Wide-tracked Safir Orange */}
-      <text
-        x="3"
-        y="107"
-        fill="#F37021"
-        fontSize="22.5"
-        fontWeight="800"
-        letterSpacing="6.6"
-        fontFamily="Plus Jakarta Sans, Segoe UI, system-ui, sans-serif"
-      >
-        CONSULTING
-      </text>
     </svg>
   );
 }
@@ -156,8 +85,10 @@ export default function SafirLogo({
   const isSm = size === 'sm';
   const isDark = variant === 'dark-bg';
 
+  const brandBlue = isDark ? '#3898FF' : '#0072CE';
   const textColor = isDark ? '#FFFFFF' : '#0A1F44';
-  const subTextColor = isDark ? 'rgba(255, 255, 255, 0.74)' : '#485C7B';
+  const subTextColor = isDark ? '#CBD5E1' : '#475569';
+  const consultingColor = isDark ? '#FB923C' : '#C2410C';
 
   if (collapsed) {
     return (
@@ -170,38 +101,61 @@ export default function SafirLogo({
     );
   }
 
-  const svgHeight = isLg ? 44 : isSm ? 28 : 34;
+  const prismSize = isLg ? 34 : isSm ? 21 : 26;
+  const safirTextClass = isLg ? 'text-[34px]' : isSm ? 'text-[21px]' : 'text-[26px]';
+  const subTitleClass = isLg ? 'text-[26px]' : isSm ? 'text-[16px]' : 'text-[20px]';
 
   return (
     <div className={`inline-flex flex-col select-none ${className}`}>
-      <div className="flex items-center gap-2.5">
-        <SafirWordmarkSvg height={svgHeight} />
+      <div className="flex items-center">
+        <span
+          className={`font-extrabold tracking-[-0.04em] leading-none ${safirTextClass}`}
+          style={{ color: brandBlue }}
+        >
+          S
+        </span>
+        <div className="mx-[1px] flex items-center justify-center">
+          <SafirPrismA size={prismSize} />
+        </div>
+        <span
+          className={`font-extrabold tracking-[-0.04em] leading-none ${safirTextClass}`}
+          style={{ color: brandBlue }}
+        >
+          FIR
+        </span>
 
         {subTitle && subTitle !== 'CONSULTING' && (
-          <div className="flex flex-col justify-center border-l-2 border-[#F37021]/80 pl-2.5">
+          <div className="ml-2.5 pl-2.5 border-l-2 border-[#F37021] flex items-baseline">
             <span
-              className={`font-black tracking-tight leading-none ${
-                isLg ? 'text-2xl' : isSm ? 'text-[15px]' : 'text-lg'
-              }`}
+              className={`font-extrabold tracking-[-0.02em] leading-none ${subTitleClass}`}
               style={{ color: textColor }}
             >
               {subTitle.charAt(0) + subTitle.slice(1).toLowerCase()}
             </span>
-            {showPoweredBy && (
-              <span
-                className="font-bold uppercase tracking-[0.14em] leading-none text-[8px] mt-1 opacity-85"
-                style={{ color: subTextColor }}
-              >
-                B2B SUITE
-              </span>
-            )}
           </div>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between gap-2 mt-1">
+        <span
+          className="font-extrabold uppercase tracking-[0.24em] leading-none text-[11px]"
+          style={{ color: consultingColor }}
+        >
+          CONSULTING
+        </span>
+        {showPoweredBy && (
+          <span
+            className="font-bold uppercase tracking-[0.1em] leading-none text-[11px]"
+            style={{ color: subTextColor }}
+          >
+            B2B SUITE
+          </span>
         )}
       </div>
 
       {showTagline && (
         <span
-          className={`${isLg ? 'text-xs mt-2' : 'text-[10px] mt-1'} font-medium tracking-wide`}
+          className={`${isLg ? 'text-xs mt-2' : 'text-[11px] mt-1'} font-medium`}
           style={{ color: subTextColor }}
         >
           Du port d’origine au Hub Bamako.

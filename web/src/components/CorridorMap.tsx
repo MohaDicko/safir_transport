@@ -37,10 +37,6 @@ export default function CorridorMap({ corridors, fleet }: CorridorMapProps) {
             source: 'osm',
             minzoom: 0,
             maxzoom: 19,
-            paint: {
-              'raster-saturation': -0.25,
-              'raster-contrast': 0.05,
-            },
           },
         ],
       },

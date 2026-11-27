@@ -50,13 +50,13 @@ import { formatXof, getToken, safirApi, setToken } from '@/lib/api';
 
 const SHELL_COPY = {
   FR: {
-    searchPlaceholder: 'Rechercher dossier, plaque, conteneur ISO 6346...',
+    searchPlaceholder: 'Rechercher dossier, plaque, ISO...',
     collapseMenu: 'Réduire le menu',
     logout: 'Déconnexion',
     sessionExpired: 'Votre session a expiré. Veuillez vous reconnecter.',
   },
   EN: {
-    searchPlaceholder: 'Search mission, plate, ISO 6346 container...',
+    searchPlaceholder: 'Search mission, plate, ISO...',
     collapseMenu: 'Collapse menu',
     logout: 'Sign out',
     sessionExpired: 'Your session has expired. Please sign in again.',
@@ -232,11 +232,11 @@ export default function SafirTransportPortal() {
   const navConfig = useMemo(() => {
     if (role === 'AGENT_TERRAIN') {
       return {
-        groupTitle: 'POSTE CORRIDOR & CHAUFFEUR PWA',
+        groupTitle: 'POSTE CORRIDOR PWA',
         items: [
           {
             key: 'corridor_qr',
-            label: 'Contrôle QR & Zone Blanche',
+            label: 'Contrôle QR & Offline',
             icon: QrCode,
           },
           {
@@ -247,7 +247,7 @@ export default function SafirTransportPortal() {
           },
           {
             key: 'sap_console',
-            label: 'Console SAP & Event Mesh',
+            label: 'Console SAP BTP',
             icon: Lightning,
           },
         ],
@@ -255,7 +255,7 @@ export default function SafirTransportPortal() {
     }
     if (role === 'ARMATEUR_FLOTTE') {
       return {
-        groupTitle: 'ESPACE ARMATEUR FLOTTE',
+        groupTitle: 'ESPACE ARMATEUR',
         items: [
           {
             key: 'marketplace',
@@ -271,7 +271,7 @@ export default function SafirTransportPortal() {
           },
           {
             key: 'fleet_hse',
-            label: 'Parc & Conformité HSE',
+            label: 'Parc & HSE',
             icon: Truck,
             badge: dashboard?.kpis?.hseBlockedTrucks || undefined,
           },
@@ -282,7 +282,7 @@ export default function SafirTransportPortal() {
           },
           {
             key: 'sap_console',
-            label: 'Console SAP & Event Mesh',
+            label: 'Console SAP BTP',
             icon: Lightning,
           },
         ],
@@ -290,7 +290,7 @@ export default function SafirTransportPortal() {
     }
     if (role === 'DONNEUR_ORDRE') {
       return {
-        groupTitle: 'ESPACE EXPÉDITEUR B2B',
+        groupTitle: 'EXPÉDITEUR B2B',
         items: [
           {
             key: 'shipper_orders',
@@ -311,12 +311,12 @@ export default function SafirTransportPortal() {
           },
           {
             key: 'simulator',
-            label: 'Estimer un tarif fret',
+            label: 'Simulateur tarif FCFA',
             icon: Calculator,
           },
           {
             key: 'sap_console',
-            label: 'Console SAP & Event Mesh',
+            label: 'Console SAP BTP',
             icon: Lightning,
           },
         ],
@@ -327,12 +327,12 @@ export default function SafirTransportPortal() {
       items: [
         {
           key: 'cockpit',
-          label: 'Cockpit géospatial',
+          label: 'Cockpit PostGIS',
           icon: GlobeHemisphereWest,
         },
         {
           key: 'dsi_missions',
-          label: 'Dossiers & Clôture SAP',
+          label: 'Dossiers & Clôture',
           icon: FileText,
           badge: missions.filter((m) => m.status !== 'CLOSED_SAP').length,
         },
@@ -344,12 +344,12 @@ export default function SafirTransportPortal() {
         },
         {
           key: 'corridor_qr',
-          label: 'Contrôle QR & Zone Blanche',
+          label: 'Poste QR & Offline',
           icon: QrCode,
         },
         {
           key: 'sap_console',
-          label: 'Console SAP & Event Mesh',
+          label: 'Console SAP BTP',
           icon: Lightning,
         },
       ],
@@ -608,18 +608,18 @@ export default function SafirTransportPortal() {
     <div className="min-h-screen flex bg-[var(--tdm-bg)] text-[var(--tdm-text)]">
       {/* ==================== SIDEBAR SAFIR ==================== */}
       <aside
-        className={`hidden lg:flex lg:flex-col ${
-          sidebarCollapsed ? 'w-[72px]' : 'w-[252px]'
-        } tdm-sidebar-gradient text-[#C9D5E8] shrink-0 sticky top-0 h-screen transition-all duration-200 select-none`}
+        className={`no-print hidden lg:flex lg:flex-col ${
+          sidebarCollapsed ? 'w-[76px]' : 'w-[264px]'
+        } tdm-sidebar-gradient text-[#DBE6F7] shrink-0 sticky top-0 h-screen transition-all duration-200 select-none`}
       >
-        <div className="px-4 h-[64px] border-b border-white/[0.07] flex items-center justify-center lg:justify-start">
+        <div className="px-4 h-[68px] border-b border-white/[0.08] flex items-center justify-center lg:justify-start">
           <SafirLogo variant="dark-bg" size="sm" collapsed={sidebarCollapsed} showPoweredBy />
         </div>
 
-        <nav className="flex-1 px-3 py-3 space-y-5 overflow-y-auto">
+        <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
           <div className="space-y-1">
             {!sidebarCollapsed && (
-              <div className="px-3 pb-1.5 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#7F93B7]">
+              <div className="px-3 pb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[#9BB0D1]">
                 <span>{navConfig.groupTitle}</span>
                 <CaretDown size={12} />
               </div>
@@ -638,12 +638,12 @@ export default function SafirTransportPortal() {
                   title={item.label}
                   className={`w-full tdm-nav-link ${active ? 'tdm-nav-link-active' : ''}`}
                 >
-                  <span className="flex items-center gap-3">
-                    <Icon size={20} weight="regular" className="shrink-0 opacity-95" />
-                    {!sidebarCollapsed && <span>{item.label}</span>}
+                  <span className="flex items-center gap-3 min-w-0">
+                    <Icon size={19} weight="regular" className="shrink-0 opacity-95" />
+                    {!sidebarCollapsed && <span className="truncate whitespace-nowrap">{item.label}</span>}
                   </span>
                   {!sidebarCollapsed && item.badge !== undefined && item.badge > 0 && (
-                    <span className="min-w-[22px] h-[20px] px-1.5 rounded-full bg-[#F7931E] text-white text-[11px] font-extrabold grid place-items-center leading-none">
+                    <span className="min-w-[22px] h-[20px] px-1.5 rounded-full bg-[#F37021] text-white text-[11px] font-extrabold grid place-items-center leading-none shrink-0">
                       {item.badge}
                     </span>
                   )}
@@ -696,12 +696,12 @@ export default function SafirTransportPortal() {
 
       {/* ==================== MAIN WORKSPACE ==================== */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* TOP COMMAND HEADER */}
-        <header className="no-print sticky top-0 z-30 min-h-[64px] tdm-topbar-glass px-4 sm:px-8 flex items-center justify-between gap-4">
-          <div className="relative w-full max-w-[340px]">
+        {/* TOP COMMAND HEADER (Airy, Zero Truncation) */}
+        <header className="no-print sticky top-0 z-30 min-h-[68px] tdm-topbar-glass px-4 sm:px-7 flex items-center justify-between gap-3">
+          <div className="relative flex-1 min-w-[200px] max-w-[340px]">
             <MagnifyingGlass
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--tdm-muted)]"
+              size={17}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--tdm-muted)]"
             />
             <input
               ref={searchInputRef}
@@ -723,32 +723,32 @@ export default function SafirTransportPortal() {
                 }
               }}
               placeholder={shellCopy.searchPlaceholder}
-              className="w-full h-[40px] pl-10 pr-16 text-[13px] bg-[var(--tdm-surface-muted)] border border-[var(--tdm-border)] rounded-[10px] text-[var(--tdm-text)] placeholder-[var(--tdm-muted)] focus:outline-none focus:border-[#0072CE] focus:ring-4 focus:ring-[#0072CE]/15 transition"
+              className="w-full h-[40px] pl-10 pr-16 text-[13px] bg-[var(--tdm-surface-muted)] border border-[var(--tdm-border)] rounded-xl text-[var(--tdm-text)] placeholder-[var(--tdm-muted)] focus:outline-none focus:border-[#005EB8] focus:ring-4 focus:ring-[#005EB8]/15 transition"
             />
-            <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--tdm-muted)] bg-[var(--tdm-surface)] border border-[var(--tdm-border)] rounded-[6px]">
+            <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--tdm-muted)] bg-[var(--tdm-surface)] border border-[var(--tdm-border)] rounded-md">
               Ctrl K
             </kbd>
           </div>
 
-          {/* Live Industrial System Health Pill (Exact Sibling Parity with Safir Commerce) */}
-          <div className="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--tdm-surface-muted)] border border-[var(--tdm-border)] text-xs shadow-sm whitespace-nowrap shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-dot shrink-0" />
-            <span className="font-extrabold text-emerald-700">SAP BTP Live</span>
-            <span className="text-[var(--tdm-border)]">·</span>
-            <span className="text-[var(--tdm-muted)] tabular-nums text-[11px] font-semibold">18 ms</span>
-          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Live Industrial System Health Pill */}
+            <div className="hidden 2xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--tdm-surface-muted)] border border-[var(--tdm-border)] text-xs whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-dot shrink-0" />
+              <span className="font-bold text-emerald-700">SAP BTP Live</span>
+              <span className="text-[var(--tdm-border)]">·</span>
+              <span className="text-[var(--tdm-muted)] tabular-nums font-semibold">18 ms</span>
+            </div>
 
-          <div className="flex items-center gap-2.5">
-            {/* Quick Role & ERP Switcher for Demo */}
+            {/* Quick Role & ERP Switcher */}
             <select
               aria-label="Basculer de profil utilisateur"
               value={session.email}
               onChange={(e) => handleQuickSwitchAccount(e.target.value)}
-              className="hidden md:block bg-[#0072CE]/10 text-[#0072CE] border border-[#0072CE]/30 rounded-xl px-3 py-1.5 text-xs font-extrabold cursor-pointer focus:outline-none max-w-[250px] min-h-[38px]"
+              className="hidden md:block bg-[#005EB8]/10 text-[#005EB8] border border-[#005EB8]/25 rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer focus:outline-none max-w-[215px] min-h-[38px]"
             >
               {(demoAccounts.length > 0 ? demoAccounts : Object.values(DEMO_SESSIONS)).map((acc) => (
                 <option key={acc.email} value={acc.email}>
-                  {acc.role} — {acc.fullName.split('(')[0].trim()}
+                  {acc.fullName.split('(')[0].trim()} · {acc.role === 'DSI_ADMIN' ? 'DSI' : acc.role === 'ARMATEUR_FLOTTE' ? 'Armateur' : acc.role === 'DONNEUR_ORDRE' ? 'Client' : 'PWA'}
                 </option>
               ))}
             </select>
@@ -758,11 +758,11 @@ export default function SafirTransportPortal() {
               aria-label="Console SAP & Event Mesh"
               title="Console SAP & Event Mesh"
               onClick={() => setViewKey('sap_console')}
-              className="relative w-9 h-9 rounded-xl bg-[var(--tdm-surface-muted)] border border-[var(--tdm-border)] hover:brightness-95 flex items-center justify-center text-[var(--tdm-muted)] transition cursor-pointer"
+              className="relative w-9 h-9 rounded-xl bg-[var(--tdm-surface-muted)] border border-[var(--tdm-border)] hover:brightness-95 flex items-center justify-center text-[var(--tdm-text)] transition cursor-pointer"
             >
               <Bell size={18} />
               {alertTotalCount > 0 && (
-                <span className="absolute -top-1 -right-0.5 w-4 h-4 rounded-full bg-[#F37021] text-white text-[10px] font-extrabold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F37021] text-white text-[11px] font-extrabold flex items-center justify-center">
                   {alertTotalCount}
                 </span>
               )}
@@ -785,22 +785,22 @@ export default function SafirTransportPortal() {
               type="button"
               aria-label="Changer de langue (FR/EN)"
               onClick={toggleLanguage}
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-[var(--tdm-border)] text-xs font-extrabold text-[var(--tdm-muted)] hover:text-[var(--tdm-text)] min-h-[36px] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--tdm-border)] bg-[var(--tdm-surface-muted)] text-xs font-bold text-[var(--tdm-text)] min-h-[36px] cursor-pointer"
             >
-              <Globe size={15} className="text-[#0072CE]" />
+              <Globe size={15} className="text-[#005EB8]" />
               <span>{lang}</span>
             </button>
 
-            <div className="hidden sm:flex items-center gap-2.5 pl-2 border-l border-[var(--tdm-border)]">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0072CE] to-[#3898FF] text-white font-extrabold text-xs flex items-center justify-center shadow-sm">
+            <div className="hidden xl:flex items-center gap-2.5 pl-2.5 border-l border-[var(--tdm-border)]">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#005EB8] to-[#0072CE] text-white font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">
                 {session.initials || 'ST'}
               </div>
-              <div className="leading-tight max-w-[175px]">
-                <div className="text-xs font-extrabold text-[var(--tdm-text)] truncate">
-                  {session.fullName}
+              <div className="leading-tight">
+                <div className="text-xs font-extrabold text-[var(--tdm-text)] whitespace-nowrap">
+                  {session.fullName.split('(')[0].trim()}
                 </div>
-                <div className="text-[10.5px] font-bold text-[#F37021] truncate">
-                  {session.jobTitle}
+                <div className="text-[11px] font-bold text-[var(--tdm-orange-text)] whitespace-nowrap">
+                  {session.sapErpType || 'S4HANA'} · {session.role}
                 </div>
               </div>
             </div>
@@ -808,9 +808,9 @@ export default function SafirTransportPortal() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--tdm-border)] bg-[var(--tdm-surface)] hover:bg-[var(--tdm-surface-muted)] text-xs font-semibold text-[var(--tdm-text)] transition min-h-[36px] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--tdm-border)] bg-[var(--tdm-surface)] hover:bg-[var(--tdm-surface-muted)] text-xs font-semibold text-[var(--tdm-text)] transition min-h-[38px] cursor-pointer"
             >
-              <SignOut size={14} />
+              <SignOut size={15} />
               <span className="hidden sm:inline">{shellCopy.logout}</span>
             </button>
           </div>
@@ -884,20 +884,20 @@ export default function SafirTransportPortal() {
                   </div>
                 </div>
 
-                <div className="tdm-card p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="tdm-card tdm-orange-corner p-5">
+                  <div className="flex items-center justify-between pr-4">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--tdm-muted)]">
                       Volume Fret Engagé
                     </span>
                     <div className="w-8 h-8 rounded-xl bg-[#EAFBF4] text-[#0D9468] flex items-center justify-center">
                       <CurrencyCircleDollar size={18} weight="duotone" />
                     </div>
                   </div>
-                  <div className="text-lg font-extrabold text-saphir-900 mt-2.5 font-mono tabular-nums">
+                  <div className="text-xl font-extrabold text-[var(--tdm-text)] mt-2 tabular-nums">
                     {formatXof(dashboard.kpis.totalFreightVolumeXof)}
                   </div>
                   <div className="text-xs text-[#087450] font-semibold mt-1">
-                    PO synchronisés S/4HANA & B1
+                    PO synchronisés S/4HANA &amp; B1
                   </div>
                 </div>
 
