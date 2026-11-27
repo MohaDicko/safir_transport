@@ -1608,13 +1608,13 @@ export default function SafirTransportPortal() {
           )}
         </main>
 
-        <footer className="no-print border-t border-[var(--tdm-border)] bg-[var(--tdm-surface)] px-6 py-2.5 text-[11px] text-[var(--tdm-muted)] flex flex-wrap items-center justify-between gap-2">
+        <footer className="no-print border-t border-[var(--tdm-border)] bg-[var(--tdm-surface)] px-6 py-2.5 text-xs text-[var(--tdm-muted)] flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-medium">
-            <ShieldCheck size={15} weight="fill" className="text-[#0072CE]" />
-            Safir Connect Framework · OAuth 2.0 / OIDC / SAP IAS · ISO 27001
+            <ShieldCheck size={15} weight="fill" className="text-[#005EB8]" />
+            Safir Connect · Commander. Charger. Livrer. · OAuth 2.0 / SAP IAS
           </span>
           <span className="font-semibold">
-            Charte Tandem × Safir Consulting · SAP S/4HANA &amp; SAP Business One
+            Safir Consulting · SAP Gold Partner · S/4HANA &amp; SAP Business One
           </span>
         </footer>
       </div>

@@ -72,6 +72,22 @@ export function SafirPrismA({ size = 32, className = '' }: { size?: number; clas
   );
 }
 
+export function SapGoldPartnerBadge({ className = '' }: { className?: string }) {
+  return (
+    <div
+      className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/95 border border-[#D4E0F0] shadow-sm select-none ${className}`}
+      title="Safir Consulting — SAP Gold Partner"
+    >
+      <span className="px-1.5 py-0.5 rounded bg-[#008FD3] text-white font-black text-[11px] tracking-tight leading-none">
+        SAP
+      </span>
+      <span className="text-[11px] font-extrabold text-[#9A6700] leading-none">
+        Gold Partner
+      </span>
+    </div>
+  );
+}
+
 export default function SafirLogo({
   variant = 'dark-bg',
   size = 'sm',

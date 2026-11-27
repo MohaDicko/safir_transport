@@ -17,7 +17,7 @@ import {
   UserCog,
 } from 'lucide-react';
 import { safirApi, setToken } from '@/lib/api';
-import SafirLogo from './SafirLogo';
+import SafirLogo, { SapGoldPartnerBadge } from './SafirLogo';
 
 export type WebUserRole =
   | 'DSI_ADMIN'
@@ -82,10 +82,10 @@ export const DEMO_SESSIONS: Record<WebUserRole, UserSession> = {
 
 const COPY = {
   FR: {
-    chip: 'Architecture DSI · SAP S/4HANA & SAP Business One',
+    chip: 'Safir Connect · Commander. Charger. Livrer.',
     headlineStart: 'Du port d’origine',
     headlineAccent: 'au Hub Bamako.',
-    lead: 'Tour de contrôle logistique multi-vectorielle : Fret Sec, Citernes 15 °C & Conteneurs ISO 6346 / EIR.',
+    lead: 'La plateforme B2B qui connecte usines, distributeurs et transporteurs, nativement intégrée à SAP (Fret Sec, Citernes 15 °C & Conteneurs ISO 6346).',
     telemetryTitle: 'CORRIDOR DAKAR–BAMAKO · POSTGIS LIVE',
     telemetryBadge: 'HMAC-SHA256 ACTIF',
     kpi1Title: '5 Corridors',
@@ -128,10 +128,10 @@ const COPY = {
     },
   },
   EN: {
-    chip: 'CIO Architecture · SAP S/4HANA & SAP Business One',
+    chip: 'Safir Connect · Order. Load. Deliver.',
     headlineStart: 'From origin sea port',
     headlineAccent: 'to Hub Bamako.',
-    lead: 'Multi-vector logistics control tower: Dry Freight, 15 °C Tankers & ISO 6346 / EIR Containers.',
+    lead: 'The B2B platform connecting plants, distributors and carriers, natively integrated with SAP (Dry Freight, 15 °C Tankers & ISO 6346 Containers).',
     telemetryTitle: 'DAKAR–BAMAKO CORRIDOR · POSTGIS LIVE',
     telemetryBadge: 'HMAC-SHA256 ACTIVE',
     kpi1Title: '5 Corridors',
@@ -274,16 +274,22 @@ export default function TandemLogin({
 
   return (
     <div className="min-h-screen w-full relative overflow-hidden flex flex-col lg:flex-row bg-[#06152E]">
-      {/* Subtle Ambient Radial Glows (Clean Tandem Executive Depth) */}
+      {/* Architectural Giant Pyramid Prism Watermark (Inspired by Safir Connect Pitch Deck) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 520"
+        className="hidden lg:block absolute bottom-0 left-[-40px] w-[540px] h-auto pointer-events-none opacity-[0.14]"
+      >
+        <polygon points="300,10 10,510 300,320" fill="#3898FF" />
+        <polygon points="300,10 590,510 300,320" fill="#0072CE" />
+        <polygon points="10,510 590,510 300,320" fill="#0E3E85" />
+      </svg>
+
+      {/* Subtle Ambient Radial Glow */}
       <div
         aria-hidden="true"
         className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full pointer-events-none opacity-25 blur-3xl"
         style={{ background: 'radial-gradient(circle, #0072CE 0%, transparent 70%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-32 left-1/4 w-[420px] h-[420px] rounded-full pointer-events-none opacity-15 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #F37021 0%, transparent 70%)' }}
       />
 
       {/* Exact Tandem Diagonal Right Panel */}
@@ -328,9 +334,12 @@ export default function TandemLogin({
       {/* LEFT BRANDING */}
       <div className="relative z-10 lg:w-[48%] px-6 sm:px-14 py-10 lg:py-16 flex flex-col justify-between text-white">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs font-semibold text-sky-200 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#38BDF8] pulse-dot" />
-            <span>{t.chip}</span>
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs font-semibold text-sky-200">
+              <span className="w-2 h-2 rounded-full bg-[#38BDF8] pulse-dot" />
+              <span>{t.chip}</span>
+            </div>
+            <SapGoldPartnerBadge />
           </div>
 
           <div>
