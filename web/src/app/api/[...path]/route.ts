@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { handleStandaloneRequest } from '@/lib/standalone-backend';
 
 const BACKEND_ORIGIN = process.env.SAFIR_BACKEND_INTERNAL_URL || 'http://127.0.0.1:4000/api';
 
@@ -21,33 +22,52 @@ async function proxyToBackend(
   const hasBody = !['GET', 'HEAD'].includes(req.method);
   const rawBody = hasBody ? await req.text() : undefined;
 
-  try {
-    const upstream = await fetch(targetUrl, {
-      method: req.method,
-      headers,
-      body: rawBody && rawBody.length > 0 ? rawBody : undefined,
-      cache: 'no-store',
-    });
+  // On Vercel without external backend URL, immediately run the standalone serverless engine
+  const isVercelWithoutBackend =
+    Boolean(process.env.VERCEL) && !process.env.SAFIR_BACKEND_INTERNAL_URL;
 
-    const dataText = await upstream.text();
-    const resHeaders = new Headers({
-      'Content-Type': upstream.headers.get('content-type') || 'application/json',
-    });
-    const replayed = upstream.headers.get('x-idempotency-replayed');
-    if (replayed) resHeaders.set('X-Idempotency-Replayed', replayed);
+  if (!isVercelWithoutBackend) {
+    try {
+      const upstream = await fetch(targetUrl, {
+        method: req.method,
+        headers,
+        body: rawBody && rawBody.length > 0 ? rawBody : undefined,
+        cache: 'no-store',
+      });
 
-    return new NextResponse(dataText, {
-      status: upstream.status,
-      headers: resHeaders,
-    });
-  } catch (err: any) {
-    return NextResponse.json(
-      {
-        message: `Service Backend Safir Transport indisponible (${err?.message || 'ECONNREFUSED'})`,
-      },
-      { status: 502 },
-    );
+      const dataText = await upstream.text();
+      const resHeaders = new Headers({
+        'Content-Type': upstream.headers.get('content-type') || 'application/json',
+      });
+      const replayed = upstream.headers.get('x-idempotency-replayed');
+      if (replayed) resHeaders.set('X-Idempotency-Replayed', replayed);
+
+      return new NextResponse(dataText, {
+        status: upstream.status,
+        headers: resHeaders,
+      });
+    } catch {
+      // Fall back to standalone serverless engine if local/remote NestJS is unreachable
+    }
   }
+
+  let parsedBody: any = {};
+  if (rawBody) {
+    try {
+      parsedBody = JSON.parse(rawBody);
+    } catch {
+      parsedBody = {};
+    }
+  }
+
+  const standalone = handleStandaloneRequest(req.method, subPath, parsedBody, req.headers);
+  const resHeaders = new Headers({ 'Content-Type': 'application/json' });
+  if (standalone.replayed) resHeaders.set('X-Idempotency-Replayed', standalone.replayed);
+
+  return NextResponse.json(standalone.data, {
+    status: standalone.status,
+    headers: resHeaders,
+  });
 }
 
 export const GET = proxyToBackend;
